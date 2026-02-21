@@ -1,6 +1,9 @@
 package LogicCoadingQuestion30;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Factorial {
 
@@ -51,7 +54,15 @@ public class Factorial {
 //			}
 //		}
 		
+		String name = "logesh Sekar";
+		Map<Character,Long> map = name.toLowerCase()
+		.chars().mapToObj(c->(char)c)
+		.filter(n->n!=' ').collect(Collectors.groupingBy(e->e ,  LinkedHashMap :: new,
+				Collectors.counting()));
+		System.out.println(map);
 		
-	}
+		Character result = map.entrySet().stream().filter(e->  e.getValue()==1).
+				map(Map.Entry::getKey).findFirst().orElse(null);
+		}
 
 }
